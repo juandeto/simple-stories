@@ -16,11 +16,11 @@ export default defineConfig({
       },
     }),
     libInjectCss(),
-    dts({ include: ['lib'] }),
+    dts({ include: ['lib'], tsconfigPath: './tsconfig-build.json' }),
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, 'lib/main.ts'),
+      entry: resolve(__dirname, 'lib/main.tsx'),
       formats: ['es'],
     },
     rollupOptions: {

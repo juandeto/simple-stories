@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="vite-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#41d1ff" />
+      <stop offset="100%" stop-color="#bd34fe" />
+    </linearGradient>
+    <linearGradient id="vite-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffea83" />
+      <stop offset="100%" stop-color="#ffa800" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M20 20 L236 20 L206 200 L128 236 L50 200 Z"
+    fill="url(#vite-gradient)"
+    stroke="#7722ff"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M128 44 L172 160 L152 160 L134 106 L116 160 L96 160 Z"
+    fill="url(#vite-glow)"
+  />
+</svg>
+
