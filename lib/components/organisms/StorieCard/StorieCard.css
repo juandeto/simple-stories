@@ -1,0 +1,233 @@
+.storie-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  max-width: 300px;
+  margin: 0 auto;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+.storie-card.is-active {
+  z-index: 100;
+}
+
+@media (min-width: 768px) {
+  .storie-card {
+    max-width: 350px;
+    min-height: 600px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .storie-card {
+    max-width: 500px;
+    min-width: 400px;
+    min-height: 93vh;
+  }
+}
+
+.storie-card__content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  border-radius: 8px;
+}
+
+.storie-card__content-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.storie-card__content-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.storie-card__content-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 20px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    rgba(0, 0, 0, 0.3) 70%,
+    transparent 100%
+  );
+  z-index: 5;
+  pointer-events: none;
+}
+
+.storie-card__content-body h2 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+}
+
+.storie-card__content-body p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 1px 2px rgba(0, 0, 0, 0.6);
+  line-height: 1.5;
+  pointer-events: auto;
+}
+
+.storie-card__no-stories {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+}
+
+.storie-card__controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.storie-card__controls button {
+  height: 24px;
+  width: 24px;
+  background: rgba(88, 88, 88, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  transition: all 0.15s ease-out;
+  padding: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+}
+
+.storie-card__controls button:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.storie-card__controls button:active {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-50%) scale(0.95);
+}
+
+.storie-card__controls button[data-testid="next-button"] {
+  right: -36px;
+  z-index: 100;
+}
+
+.storie-card__controls button[data-testid="prev-button"] {
+  left: -36px;
+}
+
+.storie-card__controls button svg {
+  width: 20px;
+  height: 20px;
+  opacity: 0.3;
+  transition: opacity 0.2s ease, color 0.2s ease;
+  color: rgb(0, 0, 0);
+}
+
+.storie-card__controls button:hover svg {
+  opacity: 1;
+  color: rgb(6, 6, 6);
+}
+
+.storie-card__controls button:active svg {
+  opacity: 1;
+  color: rgb(0, 0, 0);
+}
+
+@media (max-width: 767px) {
+  .storie-card {
+    max-width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .storie-card__content-body {
+    padding: 20px 16px;
+  }
+
+  .storie-card__content-body h2 {
+    font-size: 16px;
+  }
+
+  .storie-card__content-body p {
+    font-size: 13px;
+  }
+
+  .storie-card__controls {
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+
+  .storie-card__controls button {
+    height: 36px;
+    width: 36px;
+    background: rgba(38, 38, 38, 0.8);
+    border: none;
+  }
+  
+  .storie-card__controls button svg {
+    opacity: 0.3;
+    color: rgba(255, 255, 255, 0.3);
+  }
+  
+  .storie-card__controls button:hover {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  
+  .storie-card__controls button:hover svg {
+    opacity: 1;
+    color: rgba(255, 255, 255, 1);
+  }
+
+  .storie-card__controls button[data-testid="next-button"] {
+    right: 12px;
+  }
+  
+  .storie-card__controls button[data-testid="prev-button"] {
+    left: 12px;
+  }
+}
+

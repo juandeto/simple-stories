@@ -1,35 +1,21 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import './App.css';
+import Storie from './Storie/Storie';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
+    <main className="app-shell">
+      <header className="app-hero">
+        <p className="app-kicker">Historias interactivas</p>
+        <h1>Galería swipe sin librerías externas</h1>
         <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
+          Mobile muestra una historia a la vez estilo stories. En desktop verás
+          varias tarjetas al mismo tiempo con una principal en foco, animaciones
+          suaves y soporte para teclado.
         </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+      </header>
+      <Storie />
+    </main>
+  );
 }
 
-export default App
+export default App;

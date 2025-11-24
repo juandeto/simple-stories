@@ -1,0 +1,48 @@
+.storie-trigger {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border: none;
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  padding: 2px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  box-sizing: border-box;
+}
+
+.storie-trigger.was-viewed {
+  background: linear-gradient(135deg,rgb(159, 159, 159) 0%,rgb(107, 107, 107) 100%);
+}
+
+.storie-trigger:hover {
+  transform: scale(1.05);
+}
+
+.storie-trigger:active {
+  transform: scale(0.95);
+}
+
+.storie-trigger img,
+.storie-trigger > div {
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+  background: #05080f;
+  box-sizing: border-box;
+  display: block;
+}
+

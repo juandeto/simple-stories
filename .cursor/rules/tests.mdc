@@ -1,0 +1,88 @@
+---
+description: Testing guidance; attach when the user asks to write/add tests, test components,  create test cases, or similar testing-related requests.
+alwaysApply: false
+---
+
+## Mocking Guidelines
+
+### 1. Mock Data Location
+- **Primary location**: `src/tests/__mocks__/`
+- **Search existing mocks first** before creating new ones
+- **Reuse existing mocks** whenever possible
+
+### 2. Mock Creation Rules
+- **Keep mocks simple** - avoid over-complicating due to TypeScript issues
+- **Mock only consumed properties** - only mock object keys that are actually used in the source code
+- **Bypass TypeScript if needed** - use `any` type or type assertions when necessary for simplicity
+
+### 3. Mock Cleanup
+- **Smart use of beforeEach**: Use beforeEach() only when needed.
+- **Clear mocks after all tests**: Use `afterAll()` to clean up mock state
+- **Example:**
+```typescript
+afterAll(() => {
+  jest.resetAllMocks();
+});
+```
+
+## DOM Element Selection Strategy
+
+### Priority Order for Element Selection:
+1. **First Priority**: Select elements by `role` attribute, attributes `name` and similar can help
+1. **Second Priority**: Select elements by `data-testid` attribute
+2. **Thrid Priority**: Select elements by `id` attribute
+3. **Last Priority**: Select elements by `className` or other attributes
+
+### Adding Roles:
+- If elemnts don't have a clear role, add it
+
+### Adding Test IDs:
+- If elements don't have test IDs, add `data-testid` attributes to the source code
+- Use descriptive test IDs: `data-testid="submit-button"` not `data-testid="btn"`
+
+## Test Execution
+
+### Running Tests
+**Command**: `yarn test <filepath>`
+**Location**: Run from `src/` directory
+
+**Examples:**
+```bash
+# From src/ directory
+yarn test src/shared/components/ActionButton/ActionButton.test.tsx
+yarn test src/components/SidebarSection/__tests__/SidebarSection.test.tsx
+```
+
+### Test File Naming Convention
+- **Simple components**: `ComponentName.test.tsx` (in same directory)
+- **Complex components**: `ComponentName.test.tsx` (in `__tests__/` folder)
+
+## Quality Assurance
+
+### Self-Review Checklist
+Before completing tests, review and remove:
+- [ ] Unnecessary mock setups
+- [ ] Redundant test cases not requested by user
+- [ ] Unused imports or variables
+- [ ] Overly complex test logic
+- [ ] Tests that don't match user's provided test cases
+
+### Test Quality Standards
+- **Focus**: Only test what user specifically requested
+- **Clarity**: Test descriptions should clearly indicate what is being tested
+- **Independence**: Each test should be independent and not rely on other tests
+- **Simplicity**: Keep tests simple and readable. Do not overcomplicate tests.
+
+## Common Anti-Patterns to Avoid
+
+1. **Writing tests without user-provided cases**
+2. **Making assumptions about what should be tested**
+3. **Over-mocking or creating complex mock structures**
+4. **Writing tests that don't match user's requirements**
+5. **Not cleaning up mocks between tests**
+6. **Using complex DOM selectors when simple ones work**
+7. **Writing tests for functionality not requested by user**
+
+
+## Self review tests before verdict
+- After iteratively fixing test cases, before winding up tests, Do a self code review of quality of tests. Remove any unnecessary mocks/tests/any other code block.
